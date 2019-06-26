@@ -1,4 +1,4 @@
-用requests发送数据时，使用data参数，content-type是application/x-www-form-urlencoded；使用json参数，content-type是'application/json'：
+用requests发送数据时，使用data参数，content-type是application/x-www-form-urlencoded；使用json参数，content-type是'application/json'，同时有data和files参数，content-type是multipart/form-data：
 
 **json:**
 
@@ -19,6 +19,20 @@
 `r.request.body`
 
 `'p=1&p=2`
+
+**如果同时含有data和file参数**：
+
+`r = requests.post('http://192.168.89.37:8001/animation_pipeline/entity/', data={'name': 'st12', 'code': 'st12', 'project_id': [1,2]},  files={'file': f})`
+
+r.request.headers
+
+`{'Accept': '*/*', 'Accept-Encoding': 'gzip, deflate', 'Connection': 'keep-alive', 'Content-Type': 'multipart/form-data; boundary=9e4553945e3c3c5e70d75345e3fb2ff8', 'User-Agent': 'python-requests/2.19.1', 'Content-Length': '506'}`
+
+ `r.request.body`
+
+ `b'--9e4553945e3c3c5e70d75345e3fb2ff8\r\nContent-Disposition: form-data; name="name"\r\n\r\nst12\r\n--9e4553945e3c3c5e70d75345e3fb2ff8\r\nContent-Disposition: form-data; name="project_id"\r\n\r\n1\r\n--9e4553945e3c3c5e70d75345e3fb2ff8\r\nContent-Disposition: form`
+`-data; name="project_id"\r\n\r\n2\r\n--9e4553945e3c3c5e70d75345e3fb2ff8\r\nContent-Disposition: form-data; name="code"\r\n\r\nst12\r\n--9e4553945e3c3c5e70d75345e3fb2ff8\r\nContent-Disposition: form-data; name="file"; filename="timg.jpg"\r\n\r\n\r\n--9e4553945e3c3c5e70d75`
+`345e3fb2ff8--\r\n'`
 
 **接受数据：**
 
