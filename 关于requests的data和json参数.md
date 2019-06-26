@@ -20,7 +20,7 @@
 
 `'p=1&p=2`
 
-**如果同时含有data和file参数**：
+**同时有data和file参数**：
 
 `r = requests.post('http://192.168.89.37:8001/animation_pipeline/entity/', data={'name': 'st12', 'code': 'st12', 'project_id': [1,2]},  files={'file': f})`
 
