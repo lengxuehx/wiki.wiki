@@ -36,7 +36,7 @@ r.request.headers
 
 **接受数据：**
 
-在drf端，接受数据时，取数组的方式也是不一样的：对于json，直接取：request.data['p'];而对于application/x-www-form-urlencoded，则要用request.data.getlist('p'),如果只用request.data['p'], 则只能取到数组的最后一个值。
+在drf端，接受数据时，取数组的方式也是不一样的：对于json，直接取：request.data['p']；而对于application/x-www-form-urlencoded，则要用request.data.getlist('p'),如果只用request.data['p'], 则只能取到数组的最后一个值。
 
 
 
