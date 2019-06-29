@@ -1,4 +1,4 @@
-用requests发送数据时，使用data参数，content-type是application/x-www-form-urlencoded；使用json参数，content-type是application/json，同时有data和files参数，content-type是multipart/form-data：
+用requests发送数据时，使用data参数，content-type是application/x-www-form-urlencoded；使用json参数，content-type是application/json；同时使用data和files参数，content-type是multipart/form-data：
 
 **json:**
 
